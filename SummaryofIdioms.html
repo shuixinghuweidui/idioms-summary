@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b33">
 <title>公考言语·800词 智能背诵提分利器</title>
 <style>
   :root {
@@ -207,7 +208,7 @@
   
   /* 隐藏状态下悬浮和点击后的复原提示条 */
   .term.hidden-active::after {
-    content: "🙈 点击展开释义记忆"; position: absolute; inset: 0;
+    content: "点击展开释义记忆"; position: absolute; inset: 0;
     background: rgba(244, 247, 252, 0.92); color: var(--brand);
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 700; letter-spacing: 1px; z-index: 5;
@@ -216,7 +217,7 @@
     background: rgba(31, 41, 55, 0.94); color: var(--brand2);
   }
   .term.hidden-active-word .w::after {
-    content: "❓"; font-size: 12px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff;
+    content: "待回忆"; font-size: 12px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff;
   }
 
   /* 当用户点击单独释义释放后 */
@@ -247,16 +248,267 @@
     .wrap { padding: 12px 16px 80px; }
   }
 </style>
+<style id="vibe-overrides">
+  :root {
+    --bg: #f5f7fb;
+    --bg2: #edf1f7;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #65738a;
+    --faint: #9aa7b9;
+    --line: #dce4ef;
+    --line2: #e9eef5;
+    --brand: #5b5de6;
+    --brand2: #9166f8;
+    --brand-soft: #eef0ff;
+    --word: #252c65;
+    --word-bg: #eef0ff;
+    --mean: #405069;
+    --eg: #087c68;
+    --eg-bg: #edfaf7;
+    --eg-bar: #15a388;
+    --sub: #6b52c7;
+    --accent1: #5b5de6;
+    --accent2: #9166f8;
+    --teal1: #0b9c94;
+    --teal2: #35b8a2;
+    --shadow: 0 12px 30px rgba(29, 42, 70, .06), 0 2px 7px rgba(29, 42, 70, .04);
+    --shadow-lg: 0 24px 52px rgba(29, 42, 70, .12), 0 4px 14px rgba(29, 42, 70, .06);
+    --radius: 18px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0d111b;
+    --bg2: #131a28;
+    --card: #171f2f;
+    --ink: #f4f7fb;
+    --muted: #a6b2c5;
+    --faint: #68758a;
+    --line: #2b3649;
+    --line2: #253044;
+    --brand: #8a8df5;
+    --brand2: #b08cff;
+    --brand-soft: #26284b;
+    --word: #e4e6ff;
+    --word-bg: #2a2d56;
+    --mean: #c5d0e0;
+    --eg: #6ee7c5;
+    --eg-bg: #113c3a;
+    --eg-bar: #25b79b;
+    --sub: #c4a8ff;
+    --accent1: #8a8df5;
+    --accent2: #b08cff;
+    --teal1: #46d0c4;
+    --teal2: #73e2bf;
+    --shadow: 0 18px 46px rgba(0, 0, 0, .22), 0 2px 8px rgba(0, 0, 0, .12);
+    --shadow-lg: 0 28px 68px rgba(0, 0, 0, .32), 0 5px 16px rgba(0, 0, 0, .16);
+  }
+
+  * { transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease; }
+
+  body {
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 86% -80px, color-mix(in srgb, var(--brand2) 14%, transparent), transparent 70%),
+      radial-gradient(720px 340px at 8% 0, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    font-family: Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: -.01em;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image: linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: linear-gradient(to bottom, black, transparent 70%);
+    z-index: -1;
+  }
+
+  header {
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 86%, transparent);
+    box-shadow: 0 10px 28px rgba(22, 32, 53, .04);
+  }
+
+  .head-inner,
+  .hero,
+  .recite-panel,
+  .wrap,
+  footer { max-width: 1320px; }
+
+  .head-inner { padding: 16px 28px; gap: 22px; }
+  .brand-block { gap: 14px; }
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #252b54, #11172b);
+    box-shadow: 0 10px 20px rgba(24, 31, 62, .2);
+  }
+  .logo svg { width: 22px; height: 22px; }
+  h1 { font-size: 17px; letter-spacing: -.03em; }
+  .sub { color: var(--muted); font-size: 11.5px; letter-spacing: .02em; }
+
+  .tools { gap: 9px; }
+  .search-wrap { min-width: 280px; }
+  #search {
+    width: 100%;
+    height: 40px;
+    padding: 9px 14px 9px 38px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 76%, var(--bg));
+    color: var(--ink);
+    font-size: 13px;
+  }
+  #search::placeholder { color: var(--faint); }
+  #search:focus { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent); }
+
+  .btn {
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 8px 13px;
+    background: color-mix(in srgb, var(--card) 88%, var(--bg));
+    color: var(--muted);
+    font-size: 12.5px;
+    box-shadow: none;
+  }
+  .btn:hover { color: var(--brand); background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 38%, var(--line)); transform: translateY(-1px); }
+  .btn-primary { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .btn-primary:hover { color: var(--card); background: var(--brand); border-color: var(--brand); }
+  .btn.active { color: var(--brand); background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  #themeToggle { width: 40px; padding: 8px; display: grid; place-items: center; }
+  #themeToggle svg { width: 17px; height: 17px; }
+  .count { padding: 7px 11px; border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); color: var(--brand); background: var(--brand-soft); border-radius: 10px; font-size: 11px; letter-spacing: .03em; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+    gap: 28px;
+    padding: 48px 28px 28px;
+  }
+  .hero-copy { padding: 12px 0 4px; }
+  .eyebrow, .panel-kicker, .hero-card-kicker {
+    color: var(--brand);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 9px; }
+  .eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand), var(--brand2)); }
+  .hero h2 { max-width: 720px; margin: 18px 0 12px; font-size: clamp(34px, 5vw, 66px); line-height: 1.04; letter-spacing: -.065em; font-weight: 850; }
+  .hero h2 em { color: var(--brand); font-style: normal; }
+  .hero-copy > p { max-width: 680px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-stat { min-width: 132px; padding: 13px 15px; background: color-mix(in srgb, var(--card) 76%, transparent); border: 1px solid var(--line); border-radius: 14px; }
+  .hero-stat strong { display: block; font-size: 22px; line-height: 1.1; letter-spacing: -.04em; }
+  .hero-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+  .hero-card { align-self: center; position: relative; overflow: hidden; padding: 22px; border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line)); border-radius: 22px; background: linear-gradient(145deg, color-mix(in srgb, var(--card) 92%, var(--brand-soft)), color-mix(in srgb, var(--brand-soft) 65%, var(--card))); box-shadow: var(--shadow); }
+  .hero-card::after { content: ""; position: absolute; width: 190px; height: 190px; right: -75px; bottom: -90px; border-radius: 50%; background: color-mix(in srgb, var(--brand2) 15%, transparent); filter: blur(3px); }
+  .hero-card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+  .hero-card-status { color: var(--teal1); letter-spacing: .1em; }
+  .hero-card h3 { position: relative; z-index: 1; margin: 21px 0 18px; font-size: 21px; letter-spacing: -.04em; }
+  .flow-list { position: relative; z-index: 1; display: grid; gap: 11px; }
+  .flow-item { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid color-mix(in srgb, var(--line) 74%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--card) 68%, transparent); }
+  .flow-index { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: var(--ink); color: var(--card); font-size: 11px; font-weight: 800; }
+  .flow-item strong { display: block; font-size: 12px; }
+  .flow-item span { color: var(--muted); font-size: 10.5px; }
+  .flow-arrow { color: var(--brand); font-size: 16px; }
+
+  .recite-panel { position: sticky; top: 76px; z-index: 50; display: flex; align-items: center; gap: 12px; margin: 0 auto 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 15px; background: color-mix(in srgb, var(--card) 88%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+  .panel-title { display: grid; gap: 2px; min-width: 116px; margin: 0; color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+  .panel-kicker { font-size: 9px; letter-spacing: .14em; }
+  .mode-group, .panel-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .recite-panel .btn { min-height: 34px; padding: 7px 11px; }
+  .recite-panel > div[style] { flex: 1 1 auto; }
+  .panel-actions { margin-left: auto; }
+
+  .wrap { padding: 0 28px 90px; }
+  .part-title { gap: 13px; margin: 42px 0 17px; font-size: 16px; letter-spacing: -.03em; }
+  .part-title .bar { width: 6px; height: 24px; border-radius: 4px; }
+  .part-title .ptag { padding: 4px 9px; border-radius: 8px; color: var(--muted); background: color-mix(in srgb, var(--card) 80%, transparent); font-size: 10px; letter-spacing: .04em; }
+  .group { padding: 9px 18px 19px; margin: 13px 0; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: var(--shadow); }
+  .group:hover { box-shadow: var(--shadow-lg); }
+  .group-head { gap: 12px; padding: 8px 0 14px; border-bottom: 1px solid var(--line2); }
+  .gnum { width: 31px; height: 31px; border-radius: 10px; background: var(--ink); font-size: 11px; }
+  .group.shici .gnum { background: linear-gradient(135deg, var(--teal1), var(--teal2)); }
+  .group-head h3 { font-size: 14px; letter-spacing: -.02em; }
+  .chip { padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--brand) 12%, var(--line)); border-radius: 7px; font-size: 10px; background: var(--brand-soft); }
+  .arrow { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; font-size: 10px; }
+  .group-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 15px; }
+  .subcat { grid-column: 1 / -1; margin: 5px 0 -2px; padding: 5px 10px; border-left: 2px solid color-mix(in srgb, var(--sub) 55%, transparent); border-radius: 0 7px 7px 0; color: var(--sub); background: color-mix(in srgb, var(--sub) 7%, transparent); font-size: 10.5px; letter-spacing: .04em; }
+  .term { min-width: 0; margin: 0; padding: 16px 16px 14px; border: 1px solid var(--line2); border-radius: 14px; background: linear-gradient(145deg, color-mix(in srgb, var(--card) 97%, var(--brand-soft)), color-mix(in srgb, var(--bg) 42%, var(--card))); }
+  .term:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); box-shadow: 0 10px 24px rgba(29, 42, 70, .07); transform: translateY(-2px); }
+  .term .top { display: block; }
+  .term .w { display: inline-flex; padding: 0; border-radius: 0; background: transparent; color: var(--word); font-size: 20px; line-height: 1.15; letter-spacing: -.045em; }
+  .term .m { display: block; margin-top: 10px; color: var(--mean); font-size: 13px; line-height: 1.7; }
+  .term .use { display: flex; gap: 9px; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line2); color: var(--ink); font-size: 12px; line-height: 1.55; }
+  .field-label { flex: none; color: var(--brand); font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  .term .eg { margin-top: 12px; padding: 9px 11px; border-left: 2px solid var(--eg-bar); border-radius: 0 9px 9px 0; color: var(--eg); background: var(--eg-bg); font-size: 12px; line-height: 1.65; }
+  .term .eg .tag { margin-right: 5px; font-size: 10px; letter-spacing: .05em; }
+
+  .hide-mean .m, .hide-mean .use, .hide-mean .eg { filter: blur(5px); opacity: .25; user-select: none; pointer-events: none; }
+  .hide-word .w { position: relative; min-width: 92px; height: 25px; padding: 0 9px; border-radius: 7px; background: var(--ink) !important; color: transparent !important; user-select: none; }
+  .hide-word .term.hidden-active-word .w::after { content: "待回忆"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--card); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+  .term.hidden-active::after { content: "点击查看"; position: absolute; top: 12px; right: 12px; inset: auto 12px auto auto; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line)); border-radius: 6px; color: var(--brand); background: color-mix(in srgb, var(--brand-soft) 82%, var(--card)); font-size: 9px; font-weight: 800; letter-spacing: .05em; z-index: 5; }
+  .term.reveal-override .m, .term.reveal-override .use, .term.reveal-override .eg { filter: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  .term.reveal-override .w { min-width: 0; height: auto; padding: 0; background: transparent !important; color: var(--word) !important; pointer-events: auto !important; }
+  .term.reveal-override::after { display: none !important; }
+  mark { padding: 0 2px; border-radius: 3px; color: inherit; background: linear-gradient(180deg, transparent 54%, #f7cf54 54%); }
+  html[data-theme="dark"] mark { background: linear-gradient(180deg, transparent 54%, rgba(245, 190, 54, .48) 54%); }
+
+  .empty { padding: 70px 0; color: var(--muted); }
+  footer { padding: 16px 28px 44px; color: var(--faint); font-size: 11px; line-height: 1.8; }
+  #toTop { width: 40px; height: 40px; right: 26px; bottom: 26px; border-radius: 12px; background: var(--ink); box-shadow: var(--shadow-lg); font-size: 18px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .hero-card { max-width: none; }
+    .recite-panel { position: static; flex-wrap: wrap; }
+    .panel-actions { margin-left: 0; }
+  }
+  @media (max-width: 720px) {
+    .head-inner { padding: 12px 16px; }
+    .brand-block { width: 100%; }
+    .tools { width: 100%; }
+    .search-wrap { min-width: 0; flex: 1 1 auto; }
+    .hero { padding: 32px 16px 22px; }
+    .hero h2 { font-size: 42px; }
+    .hero-copy > p { font-size: 14px; }
+    .hero-card { padding: 18px; }
+    .recite-panel { margin: 0 16px 20px; padding: 13px; }
+    .mode-group, .panel-actions { width: 100%; }
+    .mode-group .btn, .panel-actions .btn { flex: 1 1 auto; }
+    .wrap { padding: 0 16px 70px; }
+    .group-body { grid-template-columns: 1fr; }
+    .subcat { grid-column: auto; }
+    .group { padding-left: 13px; padding-right: 13px; }
+    .part-title { margin-top: 32px; }
+    footer { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
 </head>
 <body>
 
 <header>
   <div class="head-inner">
     <div class="brand-block">
-      <div class="logo">⚡</div>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 0 5 23V4.5Z"/>
+          <path d="M5 19.5h10.5A3.5 3.5 0 0 1 19 23"/>
+          <path d="M8.5 8h6M8.5 11.5h6"/>
+        </svg>
+      </div>
       <div>
-        <h1>公考言语 · 800词智能上岸背诵本</h1>
-        <div class="sub">高效自测背诵本：支持成语 1—66 组 + 实词 1—11 组</div>
+        <h1>公考言语 · 词语记忆系统</h1>
+        <div class="sub">成语 1—66 组 · 实词 1—11 组 · 语境化复习</div>
       </div>
     </div>
     <div class="tools">
@@ -264,27 +516,52 @@
         <input id="search" type="search" placeholder="即时检索词条、释义、例句...">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </div>
-      <button class="btn" id="themeToggle" title="切换深/浅色模式">🌙</button>
+      <button class="btn" id="themeToggle" title="切换深/浅色模式" aria-label="切换深浅色模式"></button>
       <span class="count" id="count"></span>
     </div>
   </div>
 </header>
 
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow">EXAM VOCABULARY SYSTEM</div>
+    <h2 id="hero-title">把词语放进语境里，<em>真正记住。</em></h2>
+    <p>按主题建立词语之间的联系。每张卡片都同时呈现释义、常用对象与例句，让辨析不再停留在“看过”。</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong id="heroTotal">800+</strong><span>收录词条</span></div>
+      <div class="hero-stat"><strong id="heroGroups">77</strong><span>主题分组</span></div>
+      <div class="hero-stat"><strong>3</strong><span>复习模式</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-top"><span class="hero-card-kicker">LEARNING FLOW</span><span class="hero-card-status">READY</span></div>
+    <h3>一张卡片，完成三次记忆</h3>
+    <div class="flow-list">
+      <div class="flow-item"><span class="flow-index">01</span><div><strong>先看词义</strong><span>建立基本语义</span></div><span class="flow-arrow">↗</span></div>
+      <div class="flow-item"><span class="flow-index">02</span><div><strong>再看对象</strong><span>确认适用语境</span></div><span class="flow-arrow">↗</span></div>
+      <div class="flow-item"><span class="flow-index">03</span><div><strong>最后自测</strong><span>用遮挡模式回忆</span></div><span class="flow-arrow">↗</span></div>
+    </div>
+  </div>
+</section>
+
 <div class="recite-panel">
-  <span class="panel-title">🧠 背诵控制：</span>
-  <button class="btn active" id="modeNone">标准模式</button>
-  <button class="btn" id="modeMean">🙈 隐藏释义背词</button>
-  <button class="btn" id="modeWord">❓ 遮挡词条默写</button>
+  <div class="panel-title"><span class="panel-kicker">RECALL MODE</span><span>背诵控制</span></div>
+  <div class="mode-group">
+    <button class="btn active" id="modeNone">标准模式</button>
+    <button class="btn" id="modeMean">隐藏释义背词</button>
+    <button class="btn" id="modeWord">遮挡词条默写</button>
+  </div>
   <div style="flex-grow: 1;"></div>
-  <button class="btn" id="expandAll">📑 展开分组</button>
-  <button class="btn" id="collapseAll">📁 折叠分组</button>
+  <div class="panel-actions">
+    <button class="btn" id="expandAll">展开分组</button>
+    <button class="btn" id="collapseAll">折叠分组</button>
+  </div>
 </div>
 
 <div class="wrap" id="content"></div>
 
 <footer>
-  长按或点击带有遮挡的词条卡片可独立展示其原始文本 · 再次点击可重新遮挡自测<br>
-  随时检索、无缝切换极简深色模式 · 祝你顺利上岸 🎉
+  点击带有遮挡的词条卡片，可独立展示原始文本；再次点击即可重新进入自测 · 支持实时检索与深浅色模式
 </footer>
 
 <button id="toTop" title="返回顶部">↑</button>
@@ -1512,6 +1789,268 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
   {w:"审慎",m:"周密谨慎、细致稳重，决策行动前权衡利弊。",e:"重大决策必须审慎对待。"}
 ]});
 
+/* 将“适用对象”从分组信息中整理出来，避免词条只停留在释义层面。 */
+const USAGE_BY_TERM = {
+  "源远流长":"历史、文化、传统、文明等",
+  "连绵不绝":"山脉、群山、声音、事物等连续不断的状态",
+  "博大精深":"学识、思想、文化、理论等",
+  "历久弥新":"经典作品、传统文化、思想成果等",
+  "兼收并蓄":"文化、思想、观点等开放包容的状态",
+  "一脉相承":"思想、精神、理论、传统等的继承关系",
+  "薪火相传":"技艺、学问、精神、文化等的代代传承",
+  "承上启下":"文章、段落、观点等的过渡作用",
+  "另辟蹊径":"解决问题的思路、方法或发展路径",
+  "标新立异":"观点、做法、设计等刻意求新的表现",
+  "匠心独运":"文艺作品、设计、构思等独到巧妙的创造",
+  "独树一帜":"学术、艺术、产品等独特鲜明的风格",
+  "按部就班":"工作、学习、项目等按步骤推进的过程",
+  "循序渐进":"学习、训练、改革等逐步深入的过程",
+  "有条不紊":"工作、安排、现场等有秩序的状态",
+  "望而却步":"面对困难、风险、压力时的退缩行为",
+  "望而生畏":"面对困难、事物或场景时的害怕情绪",
+  "骑虎难下":"事情开始后难以停止的进退两难处境",
+  "进退维谷":"前进或后退都困难的两难处境",
+  "岌岌可危":"局势、政权、建筑、生命等非常危险的状态",
+  "危在旦夕":"生命、局势等迫在眉睫的危险状态",
+  "层出不穷":"新事物、新问题、新现象等接连出现",
+  "方兴未艾":"新兴产业、事物、运动等正在发展",
+  "雨后春笋":"新生事物或新兴力量大量涌现",
+  "异军突起":"新生力量、品牌、队伍等突然崛起",
+  "应运而生":"顺应时代、需求或条件而产生的事物",
+  "如火如荼":"活动、运动、建设等热烈开展的状态",
+  "势如破竹":"事业、比赛、进攻等连续顺利推进的态势",
+  "日新月异":"科技、城市、生活等快速变化的面貌",
+  "日渐式微":"行业、传统、影响力等逐步衰落的状态",
+  "相形见绌":"同类事物比较后显出的不足",
+  "出类拔萃":"人的才能、品德或成绩高于同类",
+  "脱颖而出":"人才、作品、品牌等在竞争中显露出来",
+  "崭露头角":"年轻人、人才、作品等初步显露才能",
+  "望其项背":"竞争对手、能力水平等是否能够赶上",
+  "相提并论":"不同的人或事物能否放在一起比较",
+  "力有未逮":"有意愿但能力、条件不足以完成某事",
+  "捉襟见肘":"资金、人手、资源等不足以应付局面",
+  "顾此失彼":"任务繁多时安排不周、难以兼顾的状态",
+  "浮光掠影":"阅读、观察、了解等停留在表面的状态",
+  "走马观花":"参观、调查、阅读等不深入的行为",
+  "浅尝辄止":"学习、研究、尝试等刚开始就停止的状态",
+  "举一反三":"学习、理解、解决问题时的类推能力",
+  "融会贯通":"知识、理论、经验等融合后的深入理解",
+  "相辅相成":"理论与实践、不同因素之间相互促进的关系",
+  "相得益彰":"不同主体、因素或手段相互配合的效果",
+  "并行不悖":"多个目标、工作或措施同时推进且不冲突",
+  "本末倒置":"做事时主次关系或轻重顺序颠倒的现象",
+  "舍本逐末":"忽视根本而过度追求次要细节的做法",
+  "背道而驰":"做法、行动与目标、原则完全相反的情况",
+  "南辕北辙":"行动方向与预期目标相反的情况",
+  "拔苗助长":"教育、改革、发展中过分急于求成的做法",
+  "越俎代庖":"超出职责范围替别人处理事务的行为",
+  "闭门造车":"脱离实际、缺少调查就主观做事的做法",
+  "刻舟求剑":"面对变化仍拘泥旧方法的做法",
+  "守株待兔":"不主动努力而期待偶然机会的心态或做法",
+  "潜移默化":"环境、文化、家风等长期产生的无形影响",
+  "耳濡目染":"长期处在某种环境中受到的影响",
+  "兢兢业业":"工作认真谨慎、尽职尽责的状态",
+  "脚踏实地":"学习、工作或做事务实稳健的态度",
+  "未雨绸缪":"对风险、困难或未来变化提前准备",
+  "防患未然":"在问题发生前采取预防措施",
+  "实事求是":"分析问题、处理事情时尊重客观事实的态度",
+  "因地制宜":"根据不同地区、条件或对象采取措施",
+  "对症下药":"针对具体问题采取有效解决办法",
+  "一针见血":"说话、分析或批评直接指出关键问题",
+  "司空见惯":"常见现象或经常发生的事情",
+  "凤毛麟角":"珍贵、稀少的人才或事物",
+  "众说纷纭":"人们对同一问题意见不一的情况",
+  "耳熟能详":"人们熟悉并且经常听到的内容",
+  "一目了然":"内容、情况或问题清楚明白的状态",
+  "相去甚远":"不同事物之间差距很大的情况",
+  "炉火纯青":"技艺、学问或能力达到纯熟境界",
+  "赏心悦目":"景物、作品等让人观赏后感到愉悦",
+  "娓娓道来":"说话、讲述等从容连续的表达方式",
+  "字字珠玑":"文章、言语等精美而有价值",
+  "一气呵成":"文章、表达、动作等连贯流畅完成",
+  "一贫如洗":"生活、家庭等贫困的状态",
+  "腰缠万贯":"人或家庭拥有巨额财富的状态",
+  "心平气和":"人的情绪平稳、态度平和的状态",
+  "如坐针毡":"人因焦虑、紧张或不安而难以安坐的状态",
+  "无所顾忌":"做事、说话时完全没有顾虑",
+  "刨根问底":"调查、研究时追查事情的根源",
+  "妄自菲薄":"对自己的能力、价值过分低估",
+  "妄自尊大":"对自己的能力、地位过分高估"
+};
+
+const USAGE_BY_SUB = [
+  ["传承不间断", "文化、精神、技艺等的延续与传承"],
+  ["传承方式", "知识、经验、技艺等的传递方式"],
+  ["形容创新、独特", "观点、方法、作品或风格的创新"],
+  ["心思独特、创新", "构思、设计、表达等独到新颖的特点"],
+  ["与众不同", "风格、特点或做法的独特性"],
+  ["工作谨慎认真", "工作态度严谨、负责、认真"],
+  ["尽心钻研学习", "学习、研究或工作投入专注的状态"],
+  ["抓紧时间、勤奋", "做事积极、勤奋且不拖延的状态"],
+  ["辛苦奔波", "人为了工作、生活或目标忙碌奔波的状态"],
+  ["勤勉不懈怠", "长期坚持、勤奋努力的状态"],
+  ["分析问题", "认识、分析和处理问题的方法"],
+  ["抓住问题关键", "分析事情时抓住核心和要害"],
+  ["向他人学习", "学习他人长处、经验或优点的做法"],
+  ["踏实的做法", "做事务实、稳妥、脚踏实地的态度"],
+  ["勇于承担责任义务", "面对责任、任务或困难时的担当"],
+  ["眼界高考虑全", "看问题的视野、格局与全面性"],
+  ["筹划全面", "计划、安排或部署的周密程度"],
+  ["以身作则", "领导、管理者或榜样的示范行为"],
+  ["始终坚持", "做事长期坚持、不轻易改变的态度"],
+  ["形容英勇无畏", "面对困难、危险时勇敢无畏的精神"],
+  ["形容振作奋发", "人的精神状态积极振作、奋发向上"],
+  ["形容克服困难前进", "面对困难仍然坚持前进的行动"],
+  ["有针对性", "政策、措施或解决办法的针对性"],
+  ["发挥职能", "政府、组织或机构履行职责的表现"],
+  ["有效果", "政策、措施或行动产生的积极效果"],
+  ["解决问题", "处理矛盾、困难或现实问题的结果"],
+  ["轻松成功", "事情顺利、轻松取得成功的状态"],
+  ["没能成功", "行动、计划或目标未能实现的结果"],
+  ["准备得当没有忧虑", "提前做好准备后从容应对的状态"],
+  ["出现问题进行补救", "问题发生后采取补救措施的做法"],
+  ["不靠谱的做法", "脱离实际、缺乏依据的做法或设想"],
+  ["实现不了", "目标、愿望或计划难以实现的情况"],
+  ["形容人多、热闹", "人群、场面或来往者数量多且热闹"],
+  ["形容孤独", "人少、冷清或孤单的状态"],
+  ["好坏都有", "事物中优点与缺点、好人与坏人并存"],
+  ["不分好坏", "不加区别地一概对待不同事物"],
+  ["流行", "事物在一段时间内受到欢迎的状态"],
+  ["名声大", "人、作品或事物的知名度与声誉"],
+  ["不同的传播方式", "消息、信息或观点的传播方式"],
+  ["消失或失去", "人、事物、机会或影响力的消失"],
+  ["形容很明显", "现象、差异、态度或问题的明显程度"],
+  ["形容不明显", "现象、变化、态度或线索的隐约程度"],
+  ["不重视", "人们对问题、事物或价值的忽视态度"],
+  ["重视", "人们对问题、事物或价值的关注态度"],
+  ["形容很熟悉", "人对事物、情况或知识的熟悉程度"],
+  ["谁都知道", "事实、消息或常识的普遍知晓程度"],
+  ["不知道", "对事实、情况或信息缺乏了解的状态"],
+  ["形容少", "数量少、规模小或出现频率低的事物"],
+  ["形容多", "数量多、范围广或出现频率高的事物"],
+  ["形容书多", "书籍、资料或文献数量很多"],
+  ["形容建筑排列", "建筑、房屋或设施排列分布的状态"],
+  ["建筑美", "建筑、景观或环境的美观与精巧"],
+  ["一样", "不同事物之间相同或一致的特点"],
+  ["不同", "事物之间性质、特点或情况的差异"],
+  ["差距大", "不同对象之间明显的差距"],
+  ["不分高下", "双方实力、水平或表现相当"],
+  ["美好事物（主语是物）", "景色、作品、事物等美好动人的特点"],
+  ["对美景欣赏（主语是人）", "人欣赏景色、作品时的愉悦状态"],
+  ["形容说话言辞", "说话、言辞或表达的特点"],
+  ["形容坦诚", "说话、待人或表达真实坦率的态度"],
+  ["声音到处都是", "声音传播范围广、处处可听见的状态"],
+  ["声音大", "声音、声势或动静的强弱"],
+  ["形容文辞", "文章、语言或文字的精美程度"],
+  ["形容文章、笔调", "文章的风格、笔调或表达特点"],
+  ["形容表达流畅", "说话、写作或表达连贯顺畅的状态"],
+  ["贫穷", "个人、家庭或地区经济贫困的状态"],
+  ["富有", "个人、家庭或地区财富充裕的状态"],
+  ["心态好", "人的情绪、心境或精神状态积极稳定"],
+  ["心态慌", "人的紧张、焦虑或慌乱情绪"],
+  ["有顾虑", "行动、表达或决策时存在的顾忌"],
+  ["毫无顾忌", "做事、说话或表达时没有顾虑"],
+  ["形容自卑", "人对自身能力、价值的低估"],
+  ["形容自负", "人对自身能力、地位的过高估计"]
+];
+
+const USAGE_BY_GROUP = [
+  ["中华文明", "历史悠久、底蕴深厚的文明、文化与传统"],
+  ["文化传承", "文化、精神、技艺等的传承关系"],
+  ["改革创新", "事物革新、更新与扬弃的过程"],
+  ["做法、构思创新", "方法、观点、作品或构思的创新"],
+  ["守旧不创新", "思想、制度或做法的保守与僵化"],
+  ["按规矩办事", "做事遵守规则、程序或秩序的状态"],
+  ["处境困难", "人、组织或事情面临的困难处境"],
+  ["形势危险", "局势、生命、事业或事物的危险状态"],
+  ["事物出现、发展、衰落", "事物出现、发展、变化或衰落的过程"],
+  ["竞争比较", "不同人或事物之间的能力、水平与差距"],
+  ["能力不足", "能力、资源或条件不足以应付事情的状态"],
+  ["印象和效果", "认识、学习、观察的深浅及产生的效果"],
+  ["搭档配合", "人、事物或因素之间的合作与配合"],
+  ["工作开展顺序", "多项工作同时推进或先后开展的状态"],
+  ["错误抉择和方向", "做事轻重失当、方向错误的情况"],
+  ["错误做法", "脱离实际、急于求成或不当的做法"],
+  ["教育影响批评", "教育、环境对人的影响及批评态度"],
+  ["工作学习状态", "工作、学习和做事时的态度与状态"],
+  ["正确做法", "分析问题、解决问题和承担责任的正确做法"],
+  ["政府优秀做法", "政府、组织或机构履行职能的有效做法"],
+  ["合理规划", "规划、安排与节约资源成本的做法"],
+  ["政策措施的评价", "政策、措施或行动的效果与作用"],
+  ["成功与失败", "事情、计划或目标成功与否的结果"],
+  ["领导力", "领导者的视野、谋划、担当与坚持"],
+  ["正义精神", "面对困难、危险时的正义与勇气"],
+  ["干部易犯错误", "干部在作风、政策和工作中的错误"],
+  ["对待错误", "面对错误、建议或批评时的态度"],
+  ["改变与不变", "事物稳定、变化或转型的状态"],
+  ["顺势造势", "顺应形势、借助条件或主动营造声势"],
+  ["自然会发生", "事物在条件成熟后自然出现的结果"],
+  ["提早准备", "事先准备、预防风险及事后补救"],
+  ["办公、管理", "工作开展、管理运行及组织状态"],
+  ["空谈与虚幻", "缺乏依据、难以落实的设想与做法"],
+  ["来者众多", "人或事物到来、出现及聚集的状态"],
+  ["人多人少", "人群数量、热闹程度与孤独状态"],
+  ["好坏掺杂", "事物中好坏并存或不加区别的状态"],
+  ["流行与名声", "事物的流行程度、名声与追逐现象"],
+  ["传播、传闻", "消息、信息或观点的传播与扩散"],
+  ["消失、重现", "事物、机会或现象消失、重现与分裂"],
+  ["明显、含糊", "现象、线索、态度或差异的清晰程度"],
+  ["重视、重要", "人们对事物的关注程度及事物的重要性"],
+  ["熟悉、了解", "对信息、情况或知识的了解程度"],
+  ["很常见", "事物出现的普遍性与常见程度"],
+  ["看法一致", "不同人群对事物的意见与态度"],
+  ["从细节看全貌", "从局部、细节推知整体的认识方式"],
+  ["看事情透彻", "认识、判断和分析问题的深度与准确性"],
+  ["态度与评价", "人们对事物的态度、判断与评价"],
+  ["数量多与少", "事物数量、规模或程度的多少"],
+  ["建筑相关", "建筑、房屋、景观的布局与美感"],
+  ["相同与不同", "不同事物之间的相同、差异与比较"],
+  ["技艺精湛", "技艺、学问或能力的熟练与高超"],
+  ["观看欣赏", "景物、作品等的观赏效果与欣赏感受"],
+  ["“说”相关", "说话、表达、言辞及表达态度"],
+  ["“演”相关", "表演、呈现及事物展开的状态"],
+  ["“听”相关", "声音的传播、强弱与听觉感受"],
+  ["“写”相关", "文章、文字、文辞与表达风格"],
+  ["“钱”相关", "财富、贫困与经济状况"],
+  ["“心态”相关", "人的情绪、心境与精神状态"],
+  ["顾忌和无所顾忌", "行动、表达或决策时有无顾虑"],
+  ["调查相关", "调查、研究及追寻事实真相的过程"],
+  ["自我评价不当", "人对自身能力、价值的过低或过高评价"],
+  ["近似成语辨析", "近义词之间的语义、对象和感情色彩差异"],
+  ["雕刻", "雕刻、塑形及艺术创作的动作"],
+  ["集中到一起", "人、事物、资源或力量的汇聚"],
+  ["表明两者关系", "两个事物之间的联系、区别或关系"],
+  ["对外界的反映", "人、组织或事物对外界刺激的反应"],
+  ["两者融合", "不同事物、因素或风格的融合"],
+  ["作用下的结果", "某种因素、条件作用后产生的结果"],
+  ["动作", "人的动作、行为或处理事情的方式"],
+  ["事物变化", "事物状态、趋势或性质的变化"],
+  ["表示包容", "范围、内容或意义的包含与容纳"],
+  ["事情不顺利", "事情推进受阻、受限或陷入困境"],
+  ["其他词语", "正式表达中的状态、关系与抽象概念"]
+];
+
+function inferUsage(group, sub, item) {
+  if (USAGE_BY_TERM[item.w]) return USAGE_BY_TERM[item.w];
+  const subHit = USAGE_BY_SUB.find(([key]) => sub && sub.indexOf(key) >= 0);
+  if (subHit) return subHit[1];
+  const groupHit = USAGE_BY_GROUP.find(([key]) => group && group.indexOf(key) >= 0);
+  if (groupHit) return groupHit[1];
+  const meaningHit = (item.m || '').match(/(?:多形容|常用于|多用于|形容)([^，。；]+)/);
+  if (meaningHit && meaningHit[1].length <= 24) return meaningHit[1].replace(/[（）()]/g, '').trim();
+  return '具体语境中的人、事物或状态';
+}
+
+let currentPart = '';
+DATA.forEach(section => {
+  if (section.part) currentPart = section.part;
+  let currentSub = '';
+  (section.items || []).forEach(item => {
+    if (item.sub) currentSub = item.sub;
+    if (item.w && !item.u) item.u = inferUsage(section.group || currentPart, currentSub, item);
+  });
+});
+
 (function(){
   const content = document.getElementById('content');
   const search = document.getElementById('search');
@@ -1520,6 +2059,8 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
   let currentReciteMode = 'none'; // none, mean, word
 
   DATA.forEach(s=>{ if(s.items) s.items.forEach(it=>{ if(it.w) totalTerms++; }); });
+  document.getElementById('heroTotal').textContent = totalTerms;
+  document.getElementById('heroGroups').textContent = DATA.filter(s => s.group).length;
 
   const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   
@@ -1565,8 +2106,10 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
       
       const body = document.createElement('div');
       body.className = 'group-body';
+      let currentSub = '';
       sec.items.forEach(it=>{
         if(it.sub){
+          currentSub = it.sub;
           const sc = document.createElement('div');
           sc.className = 'subcat'; sc.textContent = it.sub;
           body.appendChild(sc);
@@ -1575,8 +2118,8 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
         
         const t = document.createElement('div');
         t.className = 'term';
-        t.dataset.w = it.w; t.dataset.m = it.m; t.dataset.e = it.e;
-        t.dataset.text = (it.w + ' ' + it.m + ' ' + it.e).toLowerCase();
+        t.dataset.w = it.w; t.dataset.m = it.m; t.dataset.u = it.u || inferUsage(sec.group, currentSub, it); t.dataset.e = it.e;
+        t.dataset.text = (it.w + ' ' + it.m + ' ' + it.u + ' ' + it.e).toLowerCase();
         
         // 点击卡片切换独立显示/还原遮挡
         t.addEventListener('click', (e) => {
@@ -1599,6 +2142,7 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
   function paint(t, q){
     t.innerHTML = '<div class="top"><span class="w">' + hl(t.dataset.w, q) + '</span>' +
                   '<span class="m">' + hl(t.dataset.m, q) + '</span></div>' +
+                  '<div class="use"><span class="field-label">常用来形容</span><span class="use-copy">' + hl(t.dataset.u, q) + '</span></div>' +
                   '<div class="eg"><span class="tag">例</span>' + hl(t.dataset.e, q) + '</div>';
   }
 
@@ -1662,7 +2206,7 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
   function showEmpty(){
     if(emptyEl) return;
     emptyEl = document.createElement('div');
-    emptyEl.className = 'empty'; emptyEl.textContent = '没有找到匹配的词条，换个关键词试试～';
+    emptyEl.className = 'empty'; emptyEl.textContent = '没有找到匹配的词条，请尝试其他关键词。';
     content.appendChild(emptyEl);
   }
   function removeEmpty(){ if(emptyEl){ emptyEl.remove(); emptyEl = null; } }
@@ -1698,9 +2242,20 @@ DATA.push({group:"【实词11组】需要积累的其他词语", items:[
   // 主题切换逻辑
   const root = document.documentElement;
   const tBtn = document.getElementById('themeToggle');
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>';
   function applyTheme(mode){
-    if(mode === 'dark'){ root.setAttribute('data-theme', 'dark'); tBtn.textContent = '☀️'; }
-    else { root.removeAttribute('data-theme'); tBtn.textContent = '🌙'; }
+    if(mode === 'dark'){
+      root.setAttribute('data-theme', 'dark');
+      tBtn.innerHTML = sunIcon;
+      tBtn.setAttribute('aria-label', '切换到浅色模式');
+      tBtn.setAttribute('title', '切换到浅色模式');
+    } else {
+      root.removeAttribute('data-theme');
+      tBtn.innerHTML = moonIcon;
+      tBtn.setAttribute('aria-label', '切换到深色模式');
+      tBtn.setAttribute('title', '切换到深色模式');
+    }
   }
   let saved = null; try { saved = localStorage.getItem('cy-theme'); } catch(e){}
   applyTheme(saved || 'light');
